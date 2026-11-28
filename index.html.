@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Алмаз & Жылдыз | Үйлөнүү тою</title>
+<title>Айбек & Айдана | Үйлөнүү тою</title>
 
 <style>
 * {
@@ -15,7 +15,7 @@
 body {
   font-family: Georgia, serif;
   background: #f5eee3;
-  color: #66513e;
+  color: #70583d;
   text-align: center;
 }
 
@@ -26,29 +26,51 @@ body {
   justify-content: center;
   align-items: center;
   padding: 25px;
-  background: linear-gradient(#0005,#0005),
-  url("envelope.jpg") center/cover;
+  background:
+    linear-gradient(rgba(50,35,20,.35),rgba(50,35,20,.35)),
+    url("couple.jpg") center/cover;
   color: white;
+}
+
+.envelope {
+  width: 230px;
+  height: 155px;
+  margin: 35px auto;
+  background: #d9bd91;
+  border: 2px solid #f5e5c7;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 35px #0005;
+  position: relative;
+  font-size: 42px;
+}
+
+.envelope span {
+  font-size: 38px;
 }
 
 .cover h1 {
-  font-size: 38px;
-  margin: 20px;
+  font-size: 42px;
+  font-weight: normal;
+  margin: 15px;
 }
 
 .cover p {
-  font-size: 19px;
+  font-size: 18px;
+  letter-spacing: 3px;
 }
 
-button {
-  background: #a8895f;
+.open-btn {
+  background: #c4a477;
   color: white;
-  border: 1px solid #ead8b7;
-  padding: 15px 30px;
-  margin-top: 25px;
-  border-radius: 30px;
+  border: 1px solid #f5e5c7;
+  padding: 15px 35px;
   font-size: 16px;
   cursor: pointer;
+  letter-spacing: 2px;
 }
 
 #invitation {
@@ -56,128 +78,154 @@ button {
 }
 
 section {
-  padding: 55px 20px;
-  max-width: 850px;
-  margin: auto;
-}
-
-h1, h2 {
-  font-weight: normal;
-  color: #96764e;
+  padding: 65px 20px;
 }
 
 h2 {
-  font-size: 29px;
-  margin-bottom: 22px;
+  font-size: 32px;
+  font-weight: normal;
+  margin-bottom: 25px;
+  color: #9b7950;
+}
+
+.ornament {
+  color: #c4a477;
+  font-size: 28px;
+  margin: 20px;
 }
 
 .names {
-  font-size: 42px;
+  font-size: 43px;
+  color: #a17b4c;
   margin: 25px 0;
 }
 
-.date {
-  font-size: 25px;
-  margin: 20px;
+.description {
+  max-width: 600px;
+  margin: auto;
+  font-size: 19px;
+  line-height: 1.9;
 }
 
 .photo {
   width: 100%;
-  max-width: 600px;
-  border-radius: 12px;
-  margin: 20px auto;
+  max-width: 650px;
   display: block;
-  box-shadow: 0 5px 20px #0002;
+  margin: 30px auto;
+  border: 7px solid #fff;
+  box-shadow: 0 5px 25px #8b765b33;
 }
 
-.text {
-  font-size: 19px;
-  line-height: 1.8;
+.date {
+  font-size: 30px;
+  color: #a17b4c;
+  margin: 25px;
 }
 
 .details {
-  background: #e9dfd0;
-  border-radius: 15px;
-  padding: 30px 20px;
+  background: #e9ddca;
+  padding: 35px 20px;
+  margin: 20px auto;
+  max-width: 550px;
+  line-height: 2;
+  font-size: 19px;
 }
 
 #timer {
-  font-size: 22px;
-  line-height: 1.8;
-  margin-top: 20px;
+  font-size: 23px;
+  line-height: 2;
+  color: #9b7950;
+  margin: 25px;
 }
 
-.footer {
-  padding: 40px 15px;
-  background: #e9dfd0;
-  font-size: 20px;
+footer {
+  padding: 45px 15px;
+  background: #e9ddca;
+  font-size: 18px;
+  line-height: 2;
 }
 
+@media(max-width:500px) {
+  .cover h1 {font-size: 34px;}
+  .names {font-size: 34px;}
+  h2 {font-size: 27px;}
+}
 </style>
 </head>
 
 <body>
 
+<audio id="music" src="music.mp3" loop></audio>
+
 <div class="cover" id="cover">
-  <p>Сиздерди чакырабыз!</p>
-  <h1>Алмаз & Жылдыз</h1>
-  <p>Үйлөнүү тоюбузга арналган чакыруу</p>
-  <button onclick="openInvitation()">
-    ЧАКЫРУУНУ АЧУУ ♡
+  <p>СИЗДИ ҮЙЛӨНҮҮ ТОЮБУЗГА ЧАКЫРАБЫЗ</p>
+  <h1>Айбек & Айдана</h1>
+  <div class="ornament">❧ ❦ ❧</div>
+  <div class="envelope" onclick="openInvitation()">
+    <span>💌</span>
+  </div>
+  <button class="open-btn" onclick="openInvitation()">
+    ЧАКЫРУУНУ АЧУУ
   </button>
 </div>
 
 <div id="invitation">
 
 <section>
-  <p class="text">Урматтуу коноктор!</p>
-  <h1 class="names">Алмаз & Жылдыз</h1>
-  <p class="text">
-    Сиздерди жашообуздагы эң бактылуу күнгө
-    күбө болуп, кубанычыбызды тең бөлүшүүгө
-    чакырабыз!
+  <div class="ornament">❦</div>
+  <h2>Урматтуу коногубуз!</h2>
+  <p class="description">
+    Сизди биздин жашообуздагы эң маанилүү жана
+    бактылуу күнгө күбө болууга чакырабыз.
+    Биздин үйлөнүү тоюбуздун кадырлуу коногу
+    болуп, кубанычыбызды тең бөлүшүп кетиңиз!
   </p>
-  <img class="photo" src="couple.jpg" alt="Жаш жубайлар">
+  <div class="ornament">❧ ❦ ❧</div>
+  <h2>Айбек & Айдана</h2>
+  <img class="photo" src="couple.jpg" alt="Айбек жана Айдана">
 </section>
 
 <section>
   <h2>Той күнү</h2>
   <div class="date">30 ДЕКАБРЬ 2026</div>
-  <p class="text">Саат 16:00</p>
-  <img class="photo" src="bouquet.jpg" alt="Гүлдесте">
-</section>
-
-<section>
-  <h2>Той ээлери</h2>
-  <img class="photo" src="parents.png" alt="Той ээлери">
-  <p class="text">Алмаз & Жылдыз</p>
-</section>
-
-<section class="details">
-  <h2>Той өтүүчү жер</h2>
-  <p class="text"><strong>Ресторан «Ала-Тоо»</strong></p>
-  <p class="text">Бишкек шаары</p>
-  <p class="text">Малдыбаева көчөсү, 54</p>
-  <img class="photo" src="restaurant.png" alt="Ресторан">
-  <button onclick="window.open('https://www.google.com/maps/search/?api=1&query=Малдыбаева+54+Бишкек','_blank')">
-    Картадан көрүү
-  </button>
-</section>
-
-<section>
-  <h2>Тойго чейин калды</h2>
+  <div class="ornament">❦</div>
+  <p class="description">
+    Сиздерди ушул өзгөчө күнү
+    күтөбүз!
+  </p>
   <div id="timer"></div>
 </section>
 
-<div class="footer">
-  Сиздерди чыдамсыздык менен күтөбүз! ♡
-  <br><br>
-  Алмаз & Жылдыз
-</div>
+<section>
+  <h2>Тойдун программасы</h2>
+  <div class="details">
+    <p>📅 30-декабрь, 2026-жыл</p>
+    <p>🕓 Саат 16:00</p>
+    <p>📍 Бишкек шаары</p>
+    <p>Ресторан «Ала-Тоо»</p>
+    <p>Малдыбаева көчөсү, 54</p>
+  </div>
+  <img class="photo" src="restaurant.png" alt="Ресторан">
+</section>
+
+<section>
+  <h2>Биздин кубанычыбызды бөлүшүңүз!</h2>
+  <img class="photo" src="bouquet.jpg" alt="Гүлдесте">
+  <img class="photo" src="parents.png" alt="Ата-энелер">
+  <p class="description">
+    Сиздердин келгениңиздер биз үчүн чоң бакыт!
+    Тойдо жолугушканча!
+  </p>
+  <div class="ornament">❧ ❦ ❧</div>
+  <div class="names">Айбек & Айдана</div>
+</section>
+
+<footer>
+  <p>Сүйүү менен, Айбек & Айдана</p>
+  <p>Биздин бактыбызга ортоктош болуңуздар!</p>
+</footer>
 
 </div>
-
-<audio id="music" src="music.mp3" loop></audio>
 
 <script>
 function openInvitation() {
@@ -185,8 +233,8 @@ function openInvitation() {
   document.getElementById("invitation").style.display = "block";
 
   const music = document.getElementById("music");
-  music.play().catch(() => {
-    console.log("Музыка ойнотуу үчүн кайра басыңыз");
+  music.play().catch(error => {
+    console.log("Музыканы иштетүү үчүн кайра басыңыз");
   });
 
   window.scrollTo(0, 0);
@@ -199,7 +247,7 @@ function updateTimer() {
 
   if (diff <= 0) {
     document.getElementById("timer").innerText =
-      "Бүгүн биздин бактылуу күнүбүз! ♡";
+      "Бүгүн биздин бактылуу күнүбүз! ❤️";
     return;
   }
 
@@ -209,7 +257,7 @@ function updateTimer() {
   const seconds = Math.floor((diff % 60000) / 1000);
 
   document.getElementById("timer").innerText =
-    days + " күн " + hours + " саат\n" +
+    days + " күн " + hours + " саат " +
     minutes + " мүнөт " + seconds + " секунд";
 }
 
